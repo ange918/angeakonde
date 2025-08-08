@@ -29,8 +29,9 @@ body {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    gap: 3rem;
     align-items: center;
+    min-height: 80vh;
 }
 
 /* Côté gauche - Contenu texte */
@@ -52,10 +53,11 @@ body {
 
 /* Name styling */
 .name {
-    font-size: 3.5rem;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
     font-weight: 700;
     line-height: 1.1;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
 }
 
 .first-name {
@@ -68,10 +70,11 @@ body {
 
 /* Profession title */
 .profession {
-    font-size: 1.8rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
     font-weight: 400;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     color: #1a237e;
+    line-height: 1.3;
 }
 
 .highlight {
@@ -82,13 +85,14 @@ body {
 /* Social media icons */
 .social-icons {
     display: flex;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    justify-content: flex-start;
 }
 
 .social-icon {
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
     border: 2px solid #1a237e;
     border-radius: 50%;
     display: flex;
@@ -96,11 +100,17 @@ body {
     justify-content: center;
     color: #1a237e;
     text-decoration: none;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
+    font-size: 1.4rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
     overflow: hidden;
+    animation: socialFloat 3s ease-in-out infinite;
 }
+
+.social-icon:nth-child(1) { animation-delay: 0s; }
+.social-icon:nth-child(2) { animation-delay: 0.5s; }
+.social-icon:nth-child(3) { animation-delay: 1s; }
+.social-icon:nth-child(4) { animation-delay: 1.5s; }
 
 .social-icon::before {
     content: '';
@@ -109,21 +119,55 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #1a237e;
+    background: linear-gradient(135deg, #1a237e, #3f51b5);
     border-radius: 50%;
-    transform: scale(0);
-    transition: transform 0.3s ease;
+    transform: scale(0) rotate(180deg);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     z-index: -1;
 }
 
+.social-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+}
+
 .social-icon:hover::before {
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
+}
+
+.social-icon:hover::after {
+    width: 30px;
+    height: 30px;
+    animation: ripple 0.6s ease-out;
 }
 
 .social-icon:hover {
     color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(26, 35, 126, 0.3);
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 15px 35px rgba(26, 35, 126, 0.4);
+    border-color: transparent;
+}
+
+.social-icon:active {
+    transform: translateY(-5px) scale(1.05);
+}
+
+@keyframes socialFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes ripple {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 60px; height: 60px; opacity: 0; }
 }
 
 /* Download CV button */
@@ -176,11 +220,12 @@ body {
 
 .image-container {
     position: relative;
-    width: 400px;
-    height: 500px;
+    width: 380px;
+    height: 480px;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0 auto;
 }
 
 /* Forme organique en arrière-plan */
@@ -817,6 +862,43 @@ html {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .hero-content {
+        order: 2;
+    }
+
+    .hero-image {
+        order: 1;
+        padding: 1rem;
+    }
+
+    .image-container {
+        width: 280px;
+        height: 350px;
+    }
+
+    .profile-img {
+        width: 240px;
+        height: 300px;
+    }
+
+    .social-icons {
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .social-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
     .nav-menu {
         position: fixed;
         left: -100%;
@@ -898,6 +980,52 @@ html {
 
     .nav-container {
         padding: 1rem;
+    }
+
+    .hero {
+        padding: 0 1rem;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hero-container {
+        gap: 1.5rem;
+        padding: 2rem 0;
+    }
+
+    .name {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .profession {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .greeting {
+        font-size: 1rem;
+    }
+
+    .image-container {
+        width: 250px;
+        height: 300px;
+    }
+
+    .profile-img {
+        width: 200px;
+        height: 250px;
+    }
+
+    .social-icons {
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
     }
 
     .about,
