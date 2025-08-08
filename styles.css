@@ -484,7 +484,7 @@ html {
 /* Section À propos */
 .about {
     padding: 100px 0;
-    background: #f8f9fa;
+    background: #ffffff;
 }
 
 .about-content {
@@ -587,7 +587,7 @@ html {
 /* Section Projets */
 .projects {
     padding: 100px 0;
-    background: #f8f9fa;
+    background: #ffffff;
 }
 
 .projects-grid {
@@ -722,10 +722,11 @@ html {
 }
 
 .contact-form {
-    background: #f8f9fa;
+    background: #ffffff;
     padding: 2rem;
     border-radius: 15px;
     border: 1px solid #e8eaf6;
+    box-shadow: 0 4px 6px rgba(26, 35, 126, 0.1);
 }
 
 .form-group {
@@ -775,7 +776,7 @@ html {
 
 /* Footer */
 .footer {
-    background: #f8f9fa;
+    background: #ffffff;
     padding: 2rem 0;
     border-top: 1px solid #e8eaf6;
 }
