@@ -22,6 +22,7 @@ body {
     justify-content: center;
     padding: 0 2rem;
     position: relative;
+    scroll-margin-top: 80px;
 }
 
 .hero-container {
@@ -170,45 +171,6 @@ body {
     100% { width: 60px; height: 60px; opacity: 0; }
 }
 
-/* Download CV button */
-.cv-button {
-    display: inline-block;
-    padding: 15px 30px;
-    border: 2px solid #1a237e;
-    border-radius: 30px;
-    color: #1a237e;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.cv-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #1a237e;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    z-index: -1;
-}
-
-.cv-button:hover::before {
-    transform: translateX(0);
-}
-
-.cv-button:hover {
-    color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(26, 35, 126, 0.3);
-}
-
 /* Côté droit - Image de profil */
 .hero-image {
     display: flex;
@@ -275,138 +237,6 @@ body {
     }
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-    .hero {
-        padding: 2rem 1rem;
-        min-height: auto;
-        padding-top: 4rem;
-        padding-bottom: 4rem;
-    }
-    
-    .hero-container {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        text-align: center;
-    }
-    
-    .hero-content {
-        order: 2;
-        text-align: center;
-    }
-    
-    .hero-image {
-        order: 1;
-    }
-    
-    .name {
-        font-size: 2.5rem;
-    }
-    
-    .profession {
-        font-size: 1.4rem;
-    }
-    
-    .image-container {
-        width: 300px;
-        height: 380px;
-    }
-    
-    .profile-img {
-        width: 240px;
-        height: 300px;
-    }
-    
-    .social-icons {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero {
-        padding: 2rem 0.5rem;
-    }
-    
-    .greeting {
-        font-size: 1rem;
-    }
-    
-    .name {
-        font-size: 2rem;
-    }
-    
-    .profession {
-        font-size: 1.2rem;
-    }
-    
-    .image-container {
-        width: 250px;
-        height: 320px;
-    }
-    
-    .profile-img {
-        width: 200px;
-        height: 250px;
-    }
-    
-    .social-icon {
-        width: 45px;
-        height: 45px;
-        font-size: 1.1rem;
-    }
-    
-    .cv-button {
-        padding: 12px 25px;
-        font-size: 0.8rem;
-    }
-}
-
-/* Additional hover effects and smooth scrolling */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Enhanced focus states for accessibility */
-.social-icon:focus,
-.cv-button:focus {
-    outline: 2px solid #00d4b4;
-    outline-offset: 2px;
-}
-
-/* Animation de chargement pour meilleure UX */
-.hero-content > * {
-    opacity: 1;
-    transform: translateY(0);
-    animation: slideUp 0.6s ease-out;
-}
-
-.greeting {
-    animation-delay: 0.8s;
-}
-
-.name {
-    animation-delay: 1s;
-}
-
-.profession {
-    animation-delay: 1.2s;
-}
-
-.social-icons {
-    animation-delay: 1.4s;
-}
-
-.cv-button {
-    animation-delay: 1.6s;
-}
-
-@keyframes slideUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* Effet de texture subtile en arrière-plan */
 .hero::before {
     content: '';
@@ -419,11 +249,6 @@ html {
                       radial-gradient(circle at 80% 20%, rgba(0, 212, 180, 0.05) 0%, transparent 50%);
     pointer-events: none;
     z-index: -1;
-}
-
-/* Ajout d'un ID à la section hero */
-.hero {
-    scroll-margin-top: 80px;
 }
 
 /* Styles généraux */
@@ -534,7 +359,7 @@ html {
 
 .about-content {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 4rem;
     align-items: center;
 }
@@ -547,6 +372,27 @@ html {
 
 .about-text p {
     margin-bottom: 1.5rem;
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(26, 35, 126, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(26, 35, 126, 0.3);
 }
 
 .about-stats {
@@ -665,9 +511,15 @@ html {
     overflow: hidden;
 }
 
-.project-placeholder {
-    font-size: 3rem;
-    color: #1a237e;
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.1);
 }
 
 .project-content {
@@ -706,6 +558,7 @@ html {
 .project-links {
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .project-link {
@@ -715,11 +568,34 @@ html {
     color: #1a237e;
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e8eaf6;
+    background: #ffffff;
 }
 
 .project-link:hover {
     color: #3f51b5;
+    background: #f8f9ff;
+    border-color: #3f51b5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 35, 126, 0.15);
+}
+
+.project-link.visit-site {
+    background: linear-gradient(135deg, #1a237e, #3f51b5);
+    color: #ffffff;
+    border-color: transparent;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+}
+
+.project-link.visit-site:hover {
+    background: linear-gradient(135deg, #3f51b5, #1a237e);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(26, 35, 126, 0.3);
 }
 
 /* Section Contact */
@@ -862,41 +738,48 @@ html {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .hero {
+        padding: 2rem 1rem;
+        min-height: auto;
+        padding-top: 6rem;
+        padding-bottom: 4rem;
+    }
+    
     .hero-container {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 3rem;
         text-align: center;
     }
-
+    
     .hero-content {
         order: 2;
+        text-align: center;
     }
-
+    
     .hero-image {
         order: 1;
-        padding: 1rem;
     }
-
+    
+    .name {
+        font-size: 2.5rem;
+    }
+    
+    .profession {
+        font-size: 1.4rem;
+    }
+    
     .image-container {
-        width: 280px;
-        height: 350px;
+        width: 300px;
+        height: 380px;
     }
-
+    
     .profile-img {
         width: 240px;
         height: 300px;
     }
-
+    
     .social-icons {
         justify-content: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-    }
-
-    .social-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 1.2rem;
     }
 
     .nav-menu {
@@ -936,7 +819,12 @@ html {
         gap: 2rem;
     }
 
+    .about-image {
+        order: 2;
+    }
+
     .about-stats {
+        order: 3;
         grid-template-columns: repeat(3, 1fr);
     }
 
@@ -986,6 +874,7 @@ html {
         padding: 0 1rem;
         height: auto;
         min-height: 100vh;
+        padding-top: 5rem;
     }
 
     .hero-container {
@@ -1035,7 +924,22 @@ html {
         padding: 60px 0;
     }
 
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .about-image {
+        order: 2;
+    }
+
+    .about-img {
+        max-width: 250px;
+        height: 250px;
+    }
+
     .about-stats {
+        order: 3;
         grid-template-columns: 1fr;
     }
 
@@ -1046,4 +950,14 @@ html {
     .contact-form {
         padding: 1rem;
     }
+}
+
+/* Smooth scrolling et focus states */
+html {
+    scroll-behavior: smooth;
+}
+
+.social-icon:focus {
+    outline: 2px solid #00d4b4;
+    outline-offset: 2px;
 }
